@@ -1,0 +1,86 @@
+<!--"StAuth10244: I Jashanjot kaur dhillon, 000915010 certify that this material is my original work. 
+No other person's work has been used without due acknowledgement. 
+I have not made my work available to anyone else."-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Google Map demo</title>
+     <link rel="stylesheet"  href="style.css">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+   <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+</head>
+<body>
+    <div class="main-container" >
+        <header class="mb-3">
+            <h1 class="mb-3">Explore Hamilton's Parks </h1>
+             <p class="mb-0 text-muted">Click a map marker to see address. Use the form to add markers. Use geolocation to set your position.</p>
+        </header>
+    
+    <div class="row g-2">
+        <div class="col-12 col-md-9">
+           
+            <div class="mt-2 d-flex flex-wrap gap-2 control-buttons">
+                    <button class="btn btn-success m-1" onclick="filterMarkers('all')">All Parks</button>
+                    <button class="btn btn-primary m-1" onclick="filterMarkers('park')">City Parks</button>
+                    <button class="btn btn-info m-1" onclick="filterMarkers('garden')">Gardens</button>
+                    <button class="btn btn-warning m-1" onclick="filterMarkers('waterfall')">Waterfalls</button>
+                    <button class="btn btn-secondary m-1" onclick="filterMarkers('trail')">Trails</button>
+                    <button class="btn btn-outline-secondary btn-sm" id="btn-geolocate" onclick="placeUserLocation()">My Location</button>
+                    <button id="btnClearDirections" class="btn btn-outline-secondary btn-sm">Clear Directions</button>
+                </div>
+             <div id="map"></div>
+        </div>
+
+        <aside class="col-12 col-md-3">
+      <div class="card control-panel p-2">
+        <h2 class="h6">Add Marker</h2>
+
+        <form id="addMarkerForm" class="row g-2">
+          <div class="col-12">
+            <label class="form-label small">Name</label>
+            <input id="inputName" class="form-control form-control-sm" placeholder="Name (e.g., 'Picnic Area')" required>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label small">Category</label>
+            <select id="inputCategory" class="form-select form-select-sm" required>
+              <option value="park">Park</option>
+              <option value="garden">Garden</option>
+              <option value="trail">Trail</option>
+              <option value="waterfall">Waterfall</option>
+              <option value="historic">Historic</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label small">Address</label>
+            <input id="inputAddress" class="form-control form-control-sm" placeholder="Enter address (geocoded)">
+          </div>
+
+          <div class="col-12">
+            <label class="form-label small">Description</label>
+            <textarea id="inputDescription" rows="2" class="form-control form-control-sm" placeholder="Short description"></textarea>
+          </div>
+
+          <div class="col-12 d-grid">
+            <button id="btnAddMarker" type="button" class="btn btn-success btn-sm">Add Marker</button>
+          </div>
+        </form>
+        <hr>
+       
+    
+</aside>   
+</div>
+</div>
+
+   
+      
+<script
+  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC1w5YTMncg8RpJdoE7tusWCY92CkMcj0M&loading=async&callback=initMap&v=weekly&libraries=marker">
+</script> 
+    <script  src="index.js"></script>
+</body>
+</html>

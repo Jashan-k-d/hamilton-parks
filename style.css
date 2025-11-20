@@ -1,0 +1,49 @@
+/*"StAuth10244: I Jashanjot kaur dhillon, 000915010 certify that this material is my original work. 
+No other person's work has been used without due acknowledgement. 
+I have not made my work available to anyone else."*/
+.main-container{
+    padding:1rem ;
+
+}/* Map Styling */
+#map {
+  width: 100%;
+  height: 700px; /* desktop default */
+  border: 1px solid #fbf3f3;
+  border-radius: 0.25rem;
+}
+
+/* Buttons Container */
+.control-buttons {
+  flex-wrap: wrap;
+}
+
+/* Sidebar Styling */
+aside.control-panel {
+  margin-top: 0;
+}
+
+/* ---------------- Mobile Responsive ---------------- */
+@media (max-width: 576px) {
+  #map {
+    height: 300px; /* shrink map height on phones */
+  }
+
+  /* Make control buttons full width */
+  .control-buttons > button {
+    flex: 1 1 100%;
+  }
+
+  /* Sidebar margin on mobile */
+  aside.control-panel {
+    margin-top: 1rem;
+  }
+
+  /* Make form inputs and buttons larger for tapping */
+  #addMarkerForm input, 
+  #addMarkerForm select, 
+  #addMarkerForm textarea, 
+  #addMarkerForm button {
+    font-size: 1rem;
+    padding: 0.5rem;
+  }
+}
